@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Cadastro e Vendas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">Sistema de Cadastro e Vendas</h1>
+        <hr>
+
+        <!-- Botões principais -->
+        <div class="d-flex justify-content-around mt-4">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#cadastroProdutoModal">Cadastrar Produto</button>
+
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#vendaModal">Registrar Venda</button>
+
+            <button class="btn btn-info" onclick="exibirRelatorios()">Exibir Relatórios</button>
+        </div>
+
+        <!-- Área para Relatórios -->
+        <div id="relatorios" class="mt-5"></div>
+        <div class="row">
+            <img src="../imagens/certificado.jpg" class="img-fluid" alt="cinque Terre">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+<div class="modal fade" id="cadastroProdutoModal" tabindex="-1" aria-labelledby="cadastroProdutoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="cadastroProdutoModalLabel">Cadastrar Produto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="produtoForm">                    
+                    <div class="row">
+<!--<legend class="legend">-->
+                    <div class="mb-3 col-6">
+                    <label for="vendedor" class="form-label">Vendedor</label>
+                    <select class="form-select text-primary" id="vendedor" required>
+                        <option value=""></option>
+                        <option value="Ervaldo">Ervaldo</option>
+                        <option value="Fernando">Fernando</option>
+                        <option value="Julio">Julio</option>
+                        <option value="Wagner">Wagner</option>                        
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="codigoBarras" class="form-label">Código de Barras</label>
+                        <input type="text" class="form-control form-control-lg text-primary" id="codigoBarras">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="nomeProduto" class="form-label">Descrição do Produto</label>
+                        <input type="text" class="form-control text-primary" id="nomeProduto" required>
+                    </div>
+
+                    <div class="row">
+                    <div class="col-4">
+                        <label for="precoCompra" class="form-label">Preço compra R$ </label>
+                        <input type="float" class="form-control text-center text-danger" onkeyup="calcularCompras()"id="precoCompra" required>
+                    </div>
+
+                    <div class="col-4">
+                        <label for="quantidadeVenda" class="form-label">Quantidade</label>
+                        <input type="number" class="form-control text-center text-primary" onkeyup="calcularCompras()" id="quantidadeVenda" required>
+                    </div>
+
+                    <div class="col-4">
+                        <label for="precoVenda" class="form-label">Preço Venda R$</label>
+                        <input type="float" class="form-control text-center text-primary" onkeyup="calcularCompras()" id="precoVenda" required>
+                    </div>
+                    </div>
+
+                    <div class="row">
+<!--relatórios sobre a compra--> 
+
+                        <div class="col-3">
+                        <label for="totalCompra" class="form-label">Total Compra R$</label>
+                        <input type="float" class="form-control text-center text-danger" id="totalCompra" disabled>
+                        </div>
+
+                        <div class="col-3">
+                        <label for="lucro" class="form-label">Lucro unit. R$ </label>
+                        <input type="float" class="form-control text-center text-primary" id="lucro" disabled>
+                        </div>
+
+                        <div class="col-3">
+                        <label for="procentagem" class="form-label">Porcentagem % </label>
+                        <input type="float" class="form-control text-center text-primary" id="procentagem" disabled>
+                        </div>                        
+
+                        <div class="col-3">
+                        <label for="LucroTotal" class="form-label">Lucro Total R$</label>
+                        <input type="float" class="form-control text-center text-primary" id="LucroTotal" disabled>
+                        </div>
+
+                        <p id="result"></p>
+
+                    </div>
+<!--</legend>-->
+                    </div>
+                      <br>                
+                    <button type="submit" class="btn btn-primary">Cadastrar Produto</button>
+                </form>
+                 <hr> 
+                <h6 style align="right"; font-size= "4px"; font-variant: small-caps>Sistema desenvolvido por: ervaldopessoal@hotmail.com </style></h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--2 MODAL VENDAS -->
+<div class="modal fade" id="vendaModal" tabindex="-1" aria-labelledby="vendaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <!--<h5 class="modal-title" id="vendaModalLabel">Registrar Venda</h5>-->
+                <div class="container p-4 my-2 bg-primary text-white text">Tela de Vendas Eletrônica Souza</div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <form id="vendaForm">
+                    <div class="mb-3 col-6">
+                    <label for="vendedor" class="form-label">Vendedor</label>
+                    <select class="form-select" id="vendedor" required>
+                        <option value=""></option>
+                        <option value="Ervaldo">Ervaldo</option>
+                        <option value="Fernando">Fernando</option>
+                        <option value="Julio">Julio</option>
+                        <option value="Wagner">Wagner</option>                        
+                        </select>
+                    </div>
+
+                    <legend class="legend">
+                    <div class="mb-3">
+                        <label for="codigoBarras" class="form-label">Código de Barras</label>
+                        <input type="text" class="form-control" id="codigoBarras">        
+                    </div>
+                    <div class="row">
+                    <div class="col-12">
+                        <label for="produtoVenda" class="form-label">Produto</label>
+                        <input type="text" class="form-control" id="produtoVenda" required>
+                    </div>
+                    <div class="col-6">
+                        <label for="quantidadeVendas" class="form-label">Quantidade</label>
+                        <input type="number" class="form-control" onkeyup="selecao()" id="quantidadeVendas" required>
+                    </div>                       
+                    <div class="col-6">
+                        <label for="precoProdutos" class="form-label">Preço Unt.</label>
+                        <input type="float" class="form-control" onkeyup ="selecao()" id="precoProdutos" required>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="totalapagar" class="form-label">Valor Parcial</label>
+                        <input type="float" class="form-control"  id="totalapagar" disabled required>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="desconto" class="form-label">Desconto</label>
+                        <input type="float" class="form-control" onkeyup ="selecao()"id="desconto" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="totalapagar" class="form-label">Total apagar</label>
+                        <input type="float" class="form-control form-control-lg"  id="totalapagar" disabled required>
+                    </div>
+                    </legend>
+                    
+                    
+                    <div class="mb-3 col-12">
+                    <label for="formaPagamento" class="form-label">Forma de Pagamento</label>
+                    <select class="form-select" onchange="selecao()" id="formaPagamento" required>
+                        <option value=""></option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Debito">Cartão de Débito</option>
+                        <option value="Credito">Cartão de Crédito</option>                        
+                        <option value="pix">Pix</option>
+                        </select>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="dinheiro" class="form-label">Dinheiro</label>
+                        <input type="text" class="form-control text-center" id="iddinheiro" disabled>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="debito" class="form-label">Débito</label>
+                        <input type="text" class="form-control text-center" id="iddebito" disabled>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="credito" class="form-label">Crédito</label>
+                        <input type="text" class="form-control text-center" id="idcredito" disabled>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="pix" class="form-label">Pix</label>
+                        <input type="text" class="form-control text-center" id="idpix" disabled>
+                    </div>
+
+                    </div>
+                    <br>    
+                    <button type="submit" class="btn btn-success">Registrar Venda</button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+function selecao(){
+
+ let quantidade = document.getElementById('quantidadeVendas').value
+ let valorUnitario = document.getElementById('precoProdutos').value 
+ let valorDesconto = document.getElementById('desconto').value 
+ 
+ let QtdSoma = quantidade * valorUnitario - valorDesconto
+
+ document.getElementById('totalapagar').value = QtdSoma.toFixed(2)
+        
+let opcao = document.getElementById('formaPagamento').value
+switch(opcao){
+    //let opcao = document.getElementById('formaPagamento').value
+
+case "Dinheiro":
+
+    document.getElementById('iddinheiro').disabled = false;    
+    document.getElementById('iddebito').disabled = true;
+    document.getElementById('idcredito').disabled = true; 
+    document.getElementById('idpix').disabled = true;
+    
+break;
+
+case "Debito":
+    document.getElementById('iddinheiro').disabled = true;    
+    document.getElementById('iddebito').disabled = false;
+    document.getElementById('idcredito').disabled = true; 
+    document.getElementById('idpix').disabled = true;
+    
+break;
+
+case "Credito":
+    document.getElementById('iddinheiro').disabled = true;    
+    document.getElementById('iddebito').disabled = true;
+    document.getElementById('idcredito').disabled = false; 
+    document.getElementById('idpix').disabled = true;
+break;
+
+case "pix":
+    document.getElementById('iddinheiro').disabled = true;
+    document.getElementById('iddebito').disabled = true;
+    document.getElementById('idcredito').disabled = true;   
+    document.getElementById('idpix').disabled = false;
+break;
+default:
+    document.getElementById('iddinheiro').disabled = true;
+    document.getElementById('iddinheiro').value = "";
+    document.getElementById('iddebito').disabled = true;
+    document.getElementById('iddebito').value = "";
+    document.getElementById('idcredito').disabled = true;
+    document.getElementById('idcredito').value = "";   
+    document.getElementById('idpix').disabled = true;
+    document.getElementById('idpix').value = "";
+} 
+ 
+}    
+
+function calcularCompras(){
+
+        var precoCompra = document.getElementById('precoCompra').value
+        //precoCompra.trim()
+
+        var QuantidadeProduto = document.getElementById('quantidadeVenda').value        
+        //precoCompra.trim()
+        var somado = precoCompra *  QuantidadeProduto
+
+        var precoVenda = document.getElementById('precoVenda').value        
+        //precoVenda.trim()
+        
+        
+        var somadoLucro = precoVenda - precoCompra
+        var somadoPorcentagem = ((precoVenda - precoCompra) / precoCompra) * 100
+        let lucroTotal = somadoLucro * QuantidadeProduto
+
+        //document.getElementById("result").innerHTML = "R$ " + somadoLucro.toFixed(2);
+        //%Lucro = ((preçoVenda – preçoCompra) / preçoCompra) × 100 
+
+
+        document.getElementById('totalCompra').value = "R$ " + somado.toFixed(2)
+        document.getElementById('lucro').value = "R$ " + somadoLucro.toFixed(2)
+        document.getElementById('procentagem').value = somadoPorcentagem.toFixed(2) + " % "
+        document.getElementById('LucroTotal').value = "R$ " + lucroTotal.toFixed(2)
+
+        
+
+    }
+
+
+function iniciarLeitor() {
+    Quagga.init({
+        inputStream: {
+            name: "Live",
+            type: "LiveStream",
+            target: document.querySelector("#barcode-reader"),
+            constraints: { facingMode: "environment" }
+        },
+        decoder: { readers: ["code_128_reader", "ean_reader"] }
+    }, function(err) {
+        if (err) {
+            console.error("Erro ao iniciar leitor:", err);
+            return;
+        }
+        Quagga.start();
+    });
+
+    Quagga.onDetected(function(data) {
+        document.getElementById("codigoBarras").value = data.codeResult.code;
+        Quagga.stop();
+    });
+
+    const dbName = "SistemaChromeDB";
+let db;
+
+const request = indexedDB.open(dbName, 1);
+
+request.onupgradeneeded = function(event) {
+    db = event.target.result;
+
+    // Criação da tabela de produtos
+    if (!db.objectStoreNames.contains("produtos")) {
+        const produtosStore = db.createObjectStore("produtos", { keyPath: "id", autoIncrement: true });
+        produtosStore.createIndex("codigo", "codigo", { unique: true });
+        produtosStore.createIndex("nome", "nome", { unique: false });
+        produtosStore.createIndex("preco", "preco", { unique: false });
+    }
+
+    // Criação da tabela de vendas
+    if (!db.objectStoreNames.contains("vendas")) {
+        const vendasStore = db.createObjectStore("vendas", { keyPath: "id", autoIncrement: true });
+        vendasStore.createIndex("produto", "produto", { unique: false });
+        vendasStore.createIndex("quantidade", "quantidade", { unique: false });
+        vendasStore.createIndex("pagamento", "pagamento", { unique: false });
+    }
+
+    console.log("Banco de dados configurado!");
+};
+
+request.onsuccess = function(event) {
+    db = event.target.result;
+    console.log("Conexão com banco de dados estabelecida!");
+};
+
+request.onerror = function(event) {
+    console.error("Erro ao conectar ao banco:", event.target.errorCode);
+};
+}
+</script>
+
